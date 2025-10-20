@@ -41,4 +41,31 @@ class ProfileRequest extends FormRequest
             'subscribed_to_news_letter' => 'nullable',
         ];
     }
+
+    /**
+     * Prepare the data for validation.
+     * Trim common string inputs that may have accidental leading/trailing spaces.
+     *
+     * @return void
+     */
+    protected function prepareForValidation()
+    {
+        $fieldsToTrim = [
+            'email',
+            'phone',
+            'zip',
+            'first_name',
+            'last_name',
+        ];
+
+        $input = $this->all();
+
+        foreach ($fieldsToTrim as $field) {
+            if (array_key_exists($field, $input) && is_string($input[$field])) {
+                $input[$field] = trim($input[$field]);
+            }
+        }
+
+        $this->replace($input);
+    }
 }
